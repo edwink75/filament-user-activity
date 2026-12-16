@@ -2,7 +2,7 @@
 
 namespace Edwink\FilamentUserActivity\Filament\Resources;
 
-use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages;
+use BackedEnum;
 use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages\CreateUserActivity;
 use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages\EditUserActivity;
 use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages\ListUserActivities;
@@ -11,13 +11,12 @@ use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use BackedEnum;
 
 class UserActivityResource extends Resource
 {
     protected static ?string $model = UserActivity::class;
 
-    protected static string | BackedEnum | null $navigationIcon = "heroicon-o-rectangle-stack";
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function canAccess(): bool
     {
@@ -97,9 +96,9 @@ class UserActivityResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListUserActivities::route('/'),
-            'create' => Pages\CreateUserActivity::route('/create'),
-            'edit' => Pages\EditUserActivity::route('/{record}/edit'),
+            'index' => ListUserActivities::route('/'),
+            'create' => CreateUserActivity::route('/create'),
+            'edit' => EditUserActivity::route('/{record}/edit'),
         ];
     }
 }
