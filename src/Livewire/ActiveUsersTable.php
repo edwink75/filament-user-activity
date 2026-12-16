@@ -8,7 +8,6 @@ use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
@@ -17,9 +16,9 @@ use Filament\Tables\Table;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
-class ActiveUsersTable extends Component implements HasForms, HasTable, HasActions
+class ActiveUsersTable extends Component implements HasActions, HasForms, HasTable
 {
-    use InteractsWithForms, InteractsWithTable, InteractsWithActions;
+    use InteractsWithActions, InteractsWithForms, InteractsWithTable;
 
     #[Url]
     public int $minutes = 30;
@@ -51,7 +50,7 @@ class ActiveUsersTable extends Component implements HasForms, HasTable, HasActio
                 TextColumn::make('name'),
                 TextColumn::make('id')
                     ->formatStateUsing(function ($record) {
-                        
+
                         $timestamp = last(explode(', ', $record->activities()->latest()->first()->created_at));
 
                         return Carbon::create($timestamp)->diffForHumans();

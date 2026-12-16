@@ -2,12 +2,12 @@
 
 namespace Edwink\FilamentUserActivity\Filament\Pages;
 
-use Filament\Pages\Page;
 use BackedEnum;
+use Filament\Pages\Page;
 
 class ActiveUsers extends Page
 {
-    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-users';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 
     protected string $view = 'filament-user-activity::pages.active-users';
 
