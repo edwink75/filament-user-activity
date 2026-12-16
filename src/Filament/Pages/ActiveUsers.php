@@ -3,12 +3,13 @@
 namespace Edwink\FilamentUserActivity\Filament\Pages;
 
 use Filament\Pages\Page;
+use BackedEnum;
 
 class ActiveUsers extends Page
 {
-    protected static ?string $navigationIcon = 'heroicon-o-users';
+    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-users';
 
-    protected static string $view = 'filament-user-activity::pages.active-users';
+    protected string $view = 'filament-user-activity::pages.active-users';
 
     public static function canAccess(): bool
     {

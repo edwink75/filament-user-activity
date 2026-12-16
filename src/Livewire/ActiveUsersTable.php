@@ -3,10 +3,13 @@
 namespace Edwink\FilamentUserActivity\Livewire;
 
 use Carbon\Carbon;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
@@ -14,22 +17,21 @@ use Filament\Tables\Table;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
-class ActiveUsersTable extends Component implements HasForms, HasTable
+class ActiveUsersTable extends Component implements HasForms, HasTable, HasActions
 {
-    use InteractsWithForms;
-    use InteractsWithTable;
+    use InteractsWithForms, InteractsWithTable, InteractsWithActions;
 
     #[Url]
     public int $minutes = 30;
 
-    public function form(Form $form): Form
+    public function form(Schema $form): Schema
     {
         return $form
             ->schema([
                 Select::make('minutes')
                     ->options(config('filament-user-activity.table.active-users.timeframe-selection'))
                     ->label('Active in last ')
-                    ->reactive(),
+                    ->live(),
             ]);
     }
 
@@ -47,26 +49,27 @@ class ActiveUsersTable extends Component implements HasForms, HasTable
             ->columns([
                 // TextColumn::make('id'),
                 TextColumn::make('name'),
-                TextColumn::make('activities.created_at')
-                    ->formatStateUsing(function ($state) {
-                        $timestamp = max(explode(', ', $state));
+                TextColumn::make('id')
+                    ->formatStateUsing(function ($record) {
+                        
+                        $timestamp = last(explode(', ', $record->activities()->latest()->first()->created_at));
 
                         return Carbon::create($timestamp)->diffForHumans();
                     })->label(__('filament-user-activity::user-activity.active-users-table.column.last_action_time')),
 
-                TextColumn::make('activities.url')
-                    ->formatStateUsing(function ($state) {
-                        return count(explode(', ', $state));
+                TextColumn::make('created_at')
+                    ->formatStateUsing(function ($record) {
+                        return count($record->activities);
                     })->label(__('filament-user-activity::user-activity.active-users-table.column.last_action_count')),
 
             ])
             ->filters([
                 // ...
             ])
-            ->actions([
+            ->recordActions([
                 // ...
             ])
-            ->bulkActions([
+            ->toolbarActions([
                 // ...
             ])
             ->paginationPageOptions([50, 100]);

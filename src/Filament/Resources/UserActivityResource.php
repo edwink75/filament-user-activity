@@ -3,17 +3,21 @@
 namespace Edwink\FilamentUserActivity\Filament\Resources;
 
 use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages;
+use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages\CreateUserActivity;
+use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages\EditUserActivity;
+use Edwink\FilamentUserActivity\Filament\Resources\UserActivityResource\Pages\ListUserActivities;
 use Edwink\FilamentUserActivity\Models\UserActivity;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use BackedEnum;
 
 class UserActivityResource extends Resource
 {
     protected static ?string $model = UserActivity::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static string | BackedEnum | null $navigationIcon = "heroicon-o-rectangle-stack";
 
     public static function canAccess(): bool
     {
@@ -75,8 +79,8 @@ class UserActivityResource extends Resource
                 SelectFilter::make('user_id')
                     ->options(config('filament-user-activity.model')::whereHas('activities')->pluck('name', 'id')),
             ])
-            ->actions([])
-            ->bulkActions([
+            ->recordActions([])
+            ->toolbarActions([
                 //
             ])
             ->paginationPageOptions([50, 100, 250])
